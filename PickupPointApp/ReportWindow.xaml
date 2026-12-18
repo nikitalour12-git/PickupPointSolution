@@ -1,0 +1,19 @@
+﻿<Window x:Class="PickupPointApp.ReportWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Отчёт: выданные заказы по ПВЗ" Height="420" Width="640" WindowStartupLocation="CenterOwner">
+  <Grid Margin="16">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+    </Grid.RowDefinitions>
+    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+      <TextBlock Text="С:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+      <DatePicker x:Name="FromPicker" Width="130" Margin="0,0,14,0"/>
+      <TextBlock Text="По:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+      <DatePicker x:Name="ToPicker" Width="130" Margin="0,0,14,0"/>
+      <Button Content="Сформировать" Width="130" Height="30" Click="Build_Click"/>
+    </StackPanel>
+    <DataGrid x:Name="ReportGrid" Grid.Row="1" AutoGenerateColumns="True" IsReadOnly="True"/>
+  </Grid>
+</Window>
